@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Salon Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="my.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">✂️</div>
+                <h1>Luxury Salon</h1>
+            </div>
+            <nav id="nav">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#booking">Book Appointment</a>
+                <a href="#contact">Contact</a>
+                <a href="#login">Login</a>
+            </nav>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h2>Experience Luxury</h2>
+        <p>Premium salon services delivered with elegance and style</p>
+        <button class="cta-btn" onclick="scrollToBooking()">Book Now</button>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">💇</div>
+                <h3>Haircut & Styling</h3>
+                <p>Professional haircuts and styling by expert stylists</p>
+                <div class="service-price">$50</div>
+                <button class="book-btn" onclick="scrollToBooking()">Book</button>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧔</div>
+                <h3>Beard Trim</h3>
+                <p>Precision beard trimming and grooming services</p>
+                <div class="service-price">$30</div>
+                <button class="book-btn" onclick="scrollToBooking()">Book</button>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Facial Treatment</h3>
+                <p>Rejuvenating facial treatments for glowing skin</p>
+                <div class="service-price">$80</div>
+                <button class="book-btn" onclick="scrollToBooking()">Book</button>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💆</div>
+                <h3>Hair Spa</h3>
+                <p>Luxurious hair spa treatment and conditioning</p>
+                <div class="service-price">$100</div>
+                <button class="book-btn" onclick="scrollToBooking()">Book</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking">
+        <h2 class="section-title">Book Your Appointment</h2>
+        <div class="booking-form">
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="customerName">Customer Name</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactNumber">Contact Number</label>
+                    <input type="tel" id="contactNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="service">Select Service</label>
+                    <select id="service" required>
+                        <option value="">Choose a service</option>
+                        <option value="haircut">Haircut & Styling - $50</option>
+                        <option value="beard">Beard Trim - $30</option>
+                        <option value="facial">Facial Treatment - $80</option>
+                        <option value="spa">Hair Spa - $100</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="stylist">Select Stylist</label>
+                    <select id="stylist" required>
+                        <option value="">Choose a stylist</option>
+                        <option value="john">John Smith</option>
+                        <option value="sarah">Sarah Johnson</option>
+                        <option value="mike">Mike Davis</option>
+                        <option value="emma">Emma Wilson</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Select Date</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="time">Select Time</label>
+                    <select id="time" required>
+                        <option value="">Choose a time</option>
+                        <option value="09:00">09:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="14:00">02:00 PM</option>
+                        <option value="15:00">03:00 PM</option>
+                        <option value="16:00">04:00 PM</option>
+                        <option value="17:00">05:00 PM</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Confirm Booking</button>
+            </form>
+            <div id="confirmationMsg" class="confirmation-msg">
+                ✅ Booking confirmed! We'll see you soon.
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login">
+        <h2 class="section-title">Customer Portal</h2>
+        <div class="auth-container">
+            <div class="auth-card">
+                <h3>Login</h3>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Login</button>
+                </form>
+            </div>
+            <div class="auth-card">
+                <h3>Register</h3>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Register</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section id="admin">
+        <h2 class="section-title">Admin Dashboard</h2>
+        <div class="admin-panel">
+            <div class="admin-nav">
+                <button class="admin-nav-btn active">Dashboard</button>
+                <button class="admin-nav-btn">Customers</button>
+                <button class="admin-nav-btn">Staff</button>
+                <button class="admin-nav-btn">Services</button>
+                <button class="admin-nav-btn">Appointments</button>
+                <button class="admin-nav-btn">Reports</button>
+                <button class="admin-nav-btn">Logout</button>
+            </div>
+            <div class="dashboard-cards">
+                <div class="dashboard-card">
+                    <h4>Total Customers</h4>
+                    <div class="value">1,247</div>
+                </div>
+                <div class="dashboard-card">
+                    <h4>Total Bookings</h4>
+                    <div class="value">3,582</div>
+                </div>
+                <div class="dashboard-card">
+                    <h4>Monthly Revenue</h4>
+                    <div class="value">$45,280</div>
+                </div>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#001</td>
+                        <td>James Miller</td>
+                        <td>Haircut</td>
+                        <td>2025-12-14</td>
+                        <td><span class="status-badge status-pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>#002</td>
+                        <td>Emily Brown</td>
+                        <td>Facial</td>
+                        <td>2025-12-14</td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>#003</td>
+                        <td>Robert Taylor</td>
+                        <td>Beard Trim</td>
+                        <td>2025-12-15</td>
+                        <td><span class="status-badge status-pending">Pending</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Staff Panel -->
+    <section id="staff">
+        <h2 class="section-title">Staff Dashboard</h2>
+        <div class="admin-panel">
+            <h3 style="color: #D4AF37; margin-bottom: 2rem;">Today's Appointments</h3>
+            <div class="appointments-list">
+                <div class="appointment-item">
+                    <div>
+                        <strong style="color: #D4AF37;">Customer:</strong> Jessica White<br>
+                        <span style="color: #b0b0b0;">Service: Hair Spa</span>
+                    </div>
+                    <div style="color: #D4AF37;">10:00 AM</div>
+                    <div style="color: #b0b0b0;">Stylist: Sarah Johnson</div>
+                    <div>
+                        <span class="status-badge status-pending" onclick="toggleStatus(this)">Pending</span>
+                    </div>
+                </div>
+                <div class="appointment-item">
+                    <div>
+                        <strong style="color: #D4AF37;">Customer:</strong> Michael Chen<br>
+                        <span style="color: #b0b0b0;">Service: Haircut</span>
+                    </div>
+                    <div style="color: #D4AF37;">02:00 PM</div>
+                    <div style="color: #b0b0b0;">Stylist: John Smith</div>
+                    <div>
+                        <span class="status-badge status-completed" onclick="toggleStatus(this)">Completed</span>
+                    </div>
+                </div>
+                <div class="appointment-item">
+                    <div>
+                        <strong style="color: #D4AF37;">Customer:</strong> Sarah Anderson<br>
+                        <span style="color: #b0b0b0;">Service: Facial Treatment</span>
+                    </div>
+                    <div style="color: #D4AF37;">04:00 PM</div>
+                    <div style="color: #b0b0b0;">Stylist: Emma Wilson</div>
+                    <div>
+                        <span class="status-badge status-pending" onclick="toggleStatus(this)">Pending</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>Contact Us</h3>
+                <p>📍 123 Luxury Avenue, Beauty District</p>
+                <p>📞 +1 (555) 123-4567</p>
+                <p>✉️ info@luxurysalon.com</p>
+            </div>
+            <div class="social-icons">
+                <span class="social-icon">📘</span>
+                <span class="social-icon">📷</span>
+                <span class="social-icon">🐦</span>
+                <span class="social-icon">💼</span>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Luxury Salon Management System. All Rights Reserved.</p>
+                <p>BCA Academic Project</p>
+            </div>
+        </div>
+
+    </footer>
+</body>
+<script src="my.js"></script>
+</html>
